@@ -490,6 +490,15 @@ header p {
     color: var(--muted);
 }
 
+
+.grafico {
+    display: grid;
+    width: 700px;
+    height: 700px;
+    margin: 0 auto;
+    justify-items: center;
+}
+
 @media (max-width: 700px) {
     .header-content {
         padding: 28px 18px 24px;
@@ -563,4 +572,5 @@ header p {
     .details-content p {
         font-size: 16px;
     }
+    
 }

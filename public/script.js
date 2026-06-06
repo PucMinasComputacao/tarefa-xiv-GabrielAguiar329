@@ -180,7 +180,44 @@ function renderCarousel(items) {
     restartAutoplay();
 }
 
+function renderChart(items) {
+    const canvas = document.getElementById("meuGrafico");
 
+    if (!canvas) return;
+
+    const generos = {};
+
+    items.forEach(item => {
+        if (!item.categorias) return;
+
+        item.categorias.forEach(genero => {
+            generos[genero] = (generos[genero] || 0) + 1;
+        });
+    });
+
+    new Chart(canvas, {
+        type: "pie",
+        data: {
+            labels: Object.keys(generos),
+            datasets: [{
+                label: "Quantidade",
+                data: Object.values(generos)
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: "Distribuição de conteúdos por gênero"
+                },
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+}
 async function init() {
     const items = await fetchItems();
 

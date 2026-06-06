@@ -1,13 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="script.js"></script>
+    <title>Cat&aacute;logo de S&eacute;ries e Filmes</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+
+    <header>
+        <div class="header-content">
+            <span class="eyebrow">Streaming guide</span>
+            <h1>Cat&aacute;logo de S&eacute;ries e Filmes</h1>
+            <p>Escolha seu pr&oacute;ximo filme, s&eacute;rie ou anime favorito.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="carousel-section" aria-label="Conte&uacute;dos em destaque">
+            <div class="carousel-header">
+                <span class="section-kicker">Sele&ccedil;&atilde;o especial</span>
+                <h2>Destaques</h2>
+            </div>
+
+            <div class="carousel" id="featured-carousel">
+                <button class="carousel-btn prev" type="button" aria-label="Destaque anterior">
+                    &#10094;
+                </button>
+
+                <div class="carousel-track" id="carousel-track"></div>
+
+                <button class="carousel-btn next" type="button" aria-label="Pr&oacute;ximo destaque">
+                    &#10095;
+                </button>
+            </div>
+
+            <div class="carousel-indicators" id="carousel-indicators"></div>
+        </section>
+
+        <section class="catalog-section">
+            <div class="section-title">
+                <span class="section-kicker">Explore</span>
+                <h2>Cat&aacute;logo completo</h2>
+            </div>
+
+            <div id="cards-container"></div>
+        </section>
+      
+    </main>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>

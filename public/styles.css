@@ -1,0 +1,566 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #101114;
+    --surface: #181b20;
+    --surface-light: #22262d;
+    --text: #f6f7fb;
+    --muted: #a8afbd;
+    --accent: #e63946;
+    --accent-2: #2ec4b6;
+    --line: rgba(255,255,255,.1);
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background:
+        linear-gradient(180deg, rgba(230,57,70,.12), transparent 360px),
+        var(--bg);
+    color: var(--text);
+}
+
+header {
+    border-bottom: 1px solid var(--line);
+    background: rgba(16,17,20,.92);
+}
+
+.header-content {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 34px 30px 28px;
+}
+
+.eyebrow,
+.section-kicker {
+    display: inline-block;
+    color: var(--accent-2);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+header h1 {
+    margin-top: 8px;
+    font-size: 42px;
+    line-height: 1.1;
+}
+
+header p {
+    max-width: 560px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.carousel-section {
+    padding: 34px 30px 0;
+}
+
+.carousel-header {
+    max-width: 1180px;
+    margin: 0 auto 15px;
+}
+
+.carousel-header h2,
+.section-title h2 {
+    margin-top: 5px;
+    color: var(--text);
+    font-size: 30px;
+}
+
+.carousel {
+    position: relative;
+    max-width: 1180px;
+    height: 460px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background:
+        linear-gradient(120deg, rgba(0,0,0,.2), rgba(0,0,0,.65)),
+        var(--surface);
+    box-shadow: 0 24px 60px rgba(0,0,0,.38);
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform .4s ease;
+}
+
+.carousel-slide {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 430px);
+    align-items: center;
+    gap: 42px;
+    min-width: 100%;
+    height: 100%;
+    padding: 48px 78px;
+    color: white;
+}
+
+.carousel-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(230,57,70,.18), transparent 46%);
+    pointer-events: none;
+}
+
+.carousel-poster {
+    position: relative;
+    z-index: 1;
+    height: 360px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255,255,255,.06);
+}
+
+.carousel-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 6px;
+    filter: drop-shadow(0 18px 32px rgba(0,0,0,.45));
+}
+
+.carousel-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+}
+
+.carousel-content span {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 11px;
+    border: 1px solid rgba(46,196,182,.28);
+    border-radius: 5px;
+    background: rgba(46,196,182,.15);
+    color: var(--accent-2);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.carousel-content h3 {
+    margin-bottom: 12px;
+    font-size: 52px;
+    line-height: 1;
+}
+
+.carousel-content p {
+    max-width: 500px;
+    margin-bottom: 14px;
+    color: #d8dce5;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.carousel-content strong {
+    display: block;
+    margin-bottom: 18px;
+    color: #ffd166;
+}
+
+.carousel-content a,
+.card a {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--accent);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.carousel-content a:hover,
+.card a:hover {
+    background: #ff4d5a;
+    transform: translateY(-2px);
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 5px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    backdrop-filter: blur(8px);
+}
+
+.carousel-btn:hover {
+    background: var(--accent);
+}
+
+.carousel-btn.prev {
+    left: 15px;
+}
+
+.carousel-btn.next {
+    right: 15px;
+}
+
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    max-width: 1180px;
+    margin: 15px auto 0;
+}
+
+.carousel-indicators button {
+    width: 28px;
+    height: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255,255,255,.25);
+    cursor: pointer;
+}
+
+.carousel-indicators button.active {
+    background: var(--accent);
+}
+
+.catalog-section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 34px 30px 46px;
+}
+
+.section-title {
+    margin-bottom: 16px;
+}
+
+#cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 0 14px 30px rgba(0,0,0,.22);
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.card:hover {
+    border-color: rgba(230,57,70,.55);
+    transform: translateY(-5px);
+}
+
+.card-image {
+    height: 330px;
+    background: #0d0e11;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 11px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-meta span {
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.card-meta strong {
+    color: #ffd166;
+}
+
+.card h2 {
+    margin-bottom: 9px;
+    color: var(--text);
+    font-size: 21px;
+    line-height: 1.2;
+}
+
+.card p {
+    margin-bottom: 14px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    margin-bottom: 14px;
+}
+
+.card-tags span {
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: #d8dce5;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.card a {
+    align-self: flex-start;
+}
+
+.details-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 30px 50px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color .2s ease;
+}
+
+.back-link:hover {
+    color: var(--accent-2);
+}
+
+.details-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(260px, 390px) minmax(0, 1fr);
+    gap: 42px;
+    align-items: center;
+    min-height: 560px;
+    padding: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background:
+        linear-gradient(120deg, rgba(230,57,70,.16), transparent 42%),
+        var(--surface);
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+
+.details-hero::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+    background: linear-gradient(0deg, rgba(0,0,0,.28), transparent);
+    pointer-events: none;
+}
+
+.details-poster,
+.details-content {
+    position: relative;
+    z-index: 1;
+}
+
+.details-poster {
+    height: 480px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255,255,255,.06);
+}
+
+.details-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 6px;
+    filter: drop-shadow(0 18px 32px rgba(0,0,0,.45));
+}
+
+.details-content h1 {
+    margin: 8px 0 14px;
+    font-size: 56px;
+    line-height: 1;
+}
+
+.details-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.details-stats strong,
+.details-stats span {
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: rgba(255,255,255,.05);
+}
+
+.details-stats strong {
+    color: #ffd166;
+}
+
+.details-content p {
+    max-width: 680px;
+    color: #d8dce5;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.details-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 24px 0;
+}
+
+.details-tags span {
+    padding: 7px 10px;
+    border: 1px solid rgba(46,196,182,.24);
+    border-radius: 5px;
+    background: rgba(46,196,182,.09);
+    color: #d8dce5;
+    font-size: 13px;
+}
+
+.details-button {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--accent);
+    color: white;
+    padding: 12px 17px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.details-button:hover {
+    background: #ff4d5a;
+    transform: translateY(-2px);
+}
+
+.details-empty {
+    padding: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.details-empty h1 {
+    margin-bottom: 10px;
+}
+
+.details-empty p {
+    color: var(--muted);
+}
+
+@media (max-width: 700px) {
+    .header-content {
+        padding: 28px 18px 24px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .carousel-section {
+        padding: 24px 15px 0;
+    }
+
+    .carousel {
+        height: auto;
+    }
+
+    .carousel-slide {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        min-height: 580px;
+        padding: 58px 20px 30px;
+    }
+
+    .carousel-poster {
+        grid-row: 1;
+        height: 300px;
+    }
+
+    .carousel-content {
+        grid-row: 2;
+    }
+
+    .carousel-content h3 {
+        font-size: 34px;
+    }
+
+    .carousel-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .catalog-section {
+        padding: 30px 15px 36px;
+    }
+
+    .card-image {
+        height: 300px;
+    }
+
+    .details-page {
+        padding: 24px 15px 36px;
+    }
+
+    .details-hero {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        min-height: 0;
+        padding: 22px;
+    }
+
+    .details-poster {
+        height: 340px;
+    }
+
+    .details-content h1 {
+        font-size: 38px;
+    }
+
+    .details-content p {
+        font-size: 16px;
+    }
+}

@@ -32,14 +32,14 @@ Mapa com localização dos eventos: Especialmente útil se os eventos forem em d
 
 ## Informações Gerais
 
-- Nome:
-- Matricula:
+- Nome:Gabriel Sousa Aguiar
+- Matricula:916332
 
 ## Prints do trabalho
 
-<<  COLOQUE A IMAGEM - TELA DE CARDS DE PRODUTOS - AQUI >>
+![TELA DE CARDS DE PRODUTOS](public/imagens/tela%20inicial.png)
 
-<<  COLOQUE A IMAGEM - TELA DE DETALHE DO PRODUTO - AQUI >>
+![TELA DE DETALHE DO PRODUTO](public/imagens/detalhes.png)
 
-<<  COLOQUE A IMAGEM - TELA DO CONSOLE - AQUI >>
+![TELA DO CONSOLE](public/imagens/console.png)
 
